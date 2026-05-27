@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import { useState } from "react";
+import { Reveal } from "./Reveal";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -39,18 +40,51 @@ export function Navbar() {
         </div>
       </div>
       {open && (
-        <div className="fixed inset-0 z-50 bg-ink text-paper flex flex-col">
-          <div className="container-grail flex items-center justify-between h-16">
-            <span className="font-display text-[28px]">GRAIL<sup className="text-[10px] align-top ml-0.5">®</sup></span>
-            <button aria-label="Close" onClick={() => setOpen(false)}><X className="size-6" /></button>
+        <div className="fixed inset-0 z-50 bg-[#111111] text-[#F0F0ED] flex flex-col animate-in fade-in duration-300">
+          {/* Mobile Menu Header */}
+          <div className="container-grail w-full flex items-center justify-between h-16 border-b border-paper/10">
+            <span className="font-display text-[28px] tracking-tight">
+              GRAIL<sup className="text-[10px] align-top ml-0.5">®</sup>
+            </span>
+            <button
+              aria-label="Close"
+              onClick={() => setOpen(false)}
+              className="hover:text-acid transition-colors"
+            >
+              <X className="size-6" />
+            </button>
           </div>
-          <nav className="container-grail flex-1 flex flex-col justify-center gap-8">
-            {nav.map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="font-display text-6xl">
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+
+          {/* Mobile Menu Navigation Links Container */}
+          <div className="flex-1 flex flex-col justify-center py-6">
+            <div className="container-grail w-full">
+              <nav className="w-full flex flex-col gap-4 py-8 px-6 bg-[#161616] border border-paper/10 rounded-md">
+                {nav.map((n, i) => (
+                  <Reveal key={n.to} variant="right" duration={600} delay={i * 80} className="w-full">
+                    <Link
+                      to={n.to}
+                      onClick={() => setOpen(false)}
+                      className="group flex items-baseline gap-4 border-b border-paper/5 last:border-0 pb-3 w-full text-paper hover:text-acid transition-colors"
+                      activeProps={{ className: "text-acid" }}
+                      activeOptions={{ exact: n.to === "/" }}
+                    >
+                      <span className="font-mono text-xs text-paper/30">0{i + 1}</span>
+                      <span className="font-display text-3xl sm:text-4xl uppercase tracking-tight group-hover:text-acid transition-colors">
+                        {n.label}
+                      </span>
+                      <span className="ml-auto text-paper/20 group-hover:text-acid transition-colors font-mono">→</span>
+                    </Link>
+                  </Reveal>
+                ))}
+              </nav>
+            </div>
+          </div>
+
+          {/* Mobile Menu Footer */}
+          <div className="container-grail w-full py-6 border-t border-paper/10 flex justify-between items-center text-[10px] text-paper/40 font-mono">
+            <span>EST. 2026 — JAKARTA</span>
+            <span>© GRAIL® ALL RIGHTS RESERVED</span>
+          </div>
         </div>
       )}
     </header>
