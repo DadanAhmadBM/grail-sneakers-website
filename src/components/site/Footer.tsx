@@ -36,7 +36,7 @@ export function Footer() {
       </div>
 
       {/* Wordmark */}
-      <div className="container-grail pt-16 pb-8">
+      <div className="container-grail pt-32 pb-8">
         <h2 className="font-display text-[22vw] leading-[0.8] tracking-tight">
           GRAIL<sup className="text-[20%] align-top">®</sup>
         </h2>
